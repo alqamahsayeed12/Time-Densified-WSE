@@ -50,7 +50,9 @@ Time-Densified-WSE/
 
 The [example notebook](examples/original_model/README.md) uses the ten fold models and the ensemble from the manuscript to estimate daily water surface elevation. It includes two years of data for the station in Figure 1.
 
-Before the ensemble runs, we divide each of the ten fold predictions by **75 m**, just as we did during model development. For example, a fold prediction of 15 m enters the ensemble as 0.20. After the ensemble predicts relative water surface elevation, we add the station minimum saved during development to obtain absolute elevation. For the station in Figure 1, the saved minimum is **62.91 m**.
+Each of the ten fold models estimates water level in metres above the station minimum. The ensemble was trained on scaled versions of those estimates, with 0 m represented by 0 and 75 m by 1. The notebook uses that same scale, so a fold estimate of 15 m is passed to the ensemble as 0.20.
+
+The ensemble returns its own estimate in metres above the station minimum. For the Figure 1 station, the minimum saved during development is **62.91 m**. If the ensemble estimates a water level 3 m above that minimum, the notebook reports an absolute water surface elevation of **65.91 m**.
 
 ```bash
 cd examples/original_model
