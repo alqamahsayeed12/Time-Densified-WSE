@@ -22,7 +22,8 @@
       "estimated_relative_wse_m": 0.0,
       "estimated_absolute_wse_m": 0.0
     },
-    "passed": true
+    "passed": true,
+    "reference_definition": "Original relative predictions plus the saved development station minimum for absolute elevation."
   },
   "no_retraining": true,
   "development_vs_stored_original_predictions": {

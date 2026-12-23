@@ -11,7 +11,7 @@
     "Hydroweb": 74,
     "SWOT": 10
   },
-  "daily_baseline_m": 63.25,
+  "daily_baseline_m": 62.91,
   "development_baseline_m": 62.91,
   "source_parquet": {
     "path": "data/08182025/combined_GLDAS_hydroweb_swot_ts_and_other_attributes.parquet",

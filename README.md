@@ -48,10 +48,9 @@ Time-Densified-WSE/
 
 ## Run the original model
 
-The [original model example](examples/original_model/README.md) bundles a Jupyter
-notebook, a 731-day input sample, all ten original dense networks, and the original
-convolutional ensemble. It generates daily WSE predictions and a line plot
-without retraining.
+The [example notebook](examples/original_model/README.md) uses the ten fold models and the ensemble from the manuscript to estimate daily water surface elevation. It includes two years of data for the station in Figure 1.
+
+We use the same scaling parameters in development and production. To convert relative water surface elevation to absolute elevation, we add the station minimum saved during development. For the station in Figure 1, that minimum is 62.91 m.
 
 ```bash
 cd examples/original_model
@@ -59,9 +58,7 @@ python -m pip install -r requirements.txt
 python -m notebook original_manuscript_inference.ipynb
 ```
 
-Open the notebook and select **Run All**. The example documentation describes
-input preparation, saved scaling, the station-baseline distinction, and numerical
-checks against the original calculations and saved development predictions.
+Select **Run All** to save the daily estimates and plot them alongside Hydroweb and SWOT observations.
 
 ## Dataset Availability
 

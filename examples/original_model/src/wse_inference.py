@@ -33,7 +33,7 @@ def read_manifest(root):
         raise FileNotFoundError(
             "Missing original manuscript model assets. Supply the verified "
             "models/manifest.json, ten base checkpoints, ensemble checkpoint, "
-            "and saved scaling parameters. Do not substitute v5/v6 models."
+            "and saved scaling parameters."
         )
     manifest = json.loads(path.read_text())
     if manifest.get("model_version") != "original_manuscript":
@@ -94,8 +94,9 @@ def validate_inputs(frame, manifest):
     result[features + [baseline]] = result[features + [baseline]].apply(pd.to_numeric, errors="raise")
     if not np.isfinite(result[features + [baseline]].to_numpy(dtype=float)).all():
         raise ValueError("Inputs and stored station baselines must be finite.")
-    if result.groupby(station)[baseline].nunique().gt(1).any():
-        raise ValueError("Use a single saved historical baseline for each station.")
+    saved = result[station].map(manifest["development_station_minima"])
+    if saved.isna().any() or not result[baseline].eq(saved).all():
+        raise ValueError("Each station minimum must match its saved development value.")
     return result
 
 
@@ -168,7 +169,7 @@ def plot_station(predictions, manifest, station_id, output_path=None, observatio
     ax.legend(frameon=False, fontsize=9, loc="best")
     ax.set_xlim(selected[date].min(), selected[date].max())
     baseline = float(selected[manifest["baseline_column"]].iloc[0])
-    fig.supxlabel(f"Saved station baseline: {baseline:.2f} m. Observations are shown for comparison and are not model inputs.", fontsize=9)
+    fig.supxlabel(f"Development station minimum: {baseline:.2f} m", fontsize=9)
     if output_path is not None:
         path = Path(output_path)
         path.parent.mkdir(parents=True, exist_ok=True)
