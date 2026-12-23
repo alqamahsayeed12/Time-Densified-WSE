@@ -15,13 +15,13 @@ Select **Run All**. The notebook writes the daily estimates and line plot to `ou
 
 ## Scaling and station minimum
 
-We use the same scaling parameters in development and production. To convert relative water surface elevation to absolute elevation, we add the station minimum saved during development. For the station in Figure 1, that minimum is 62.91 m.
+Before the ensemble runs, we divide each of the ten fold predictions by **75 m**, just as we did during model development. For example, a fold prediction of 15 m enters the ensemble as 0.20. After the ensemble predicts relative water surface elevation, we add the station minimum saved during development to obtain absolute elevation. For the station in Figure 1, the saved minimum is **62.91 m**.
 
 ## Use your own daily inputs
 
 Set `INPUT_CSV` and `STATION_TO_PLOT` in the first code cell. Follow the column names and units in `data/sample_inputs.csv`. Supply the 17 daily predictors, station ID (as a string), date and development station minimum in metres. Use one row per station and date. The notebook checks the minimum against the station record in `models/manifest.json`.
 
-The ensemble takes the 17 predictors followed by the fold estimates in the order D1–D9, D0. Their scaling upper bound is 75 m. The output includes each fold estimate, the ensemble’s relative estimate and the absolute elevation. Hydroweb and SWOT measurements appear only on the plot.
+The ensemble takes the 17 predictors followed by the fold estimates in the order D1–D9, D0. The output includes each fold estimate, the ensemble’s relative estimate and the absolute elevation. Hydroweb and SWOT measurements appear only on the plot.
 
 ## Check the results
 

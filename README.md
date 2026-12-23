@@ -50,7 +50,7 @@ Time-Densified-WSE/
 
 The [example notebook](examples/original_model/README.md) uses the ten fold models and the ensemble from the manuscript to estimate daily water surface elevation. It includes two years of data for the station in Figure 1.
 
-We use the same scaling parameters in development and production. To convert relative water surface elevation to absolute elevation, we add the station minimum saved during development. For the station in Figure 1, that minimum is 62.91 m.
+Before the ensemble runs, we divide each of the ten fold predictions by **75 m**, just as we did during model development. For example, a fold prediction of 15 m enters the ensemble as 0.20. After the ensemble predicts relative water surface elevation, we add the station minimum saved during development to obtain absolute elevation. For the station in Figure 1, the saved minimum is **62.91 m**.
 
 ```bash
 cd examples/original_model
