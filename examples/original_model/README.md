@@ -15,7 +15,7 @@ Select **Run All**. The notebook writes the daily estimates and line plot to `ou
 
 ## Scaling and station minimum
 
-For model training, we calculated relative water surface elevation at each station by subtracting the station-specific minimum elevation from each observed water surface elevation. Each of the ten fold models predicts this relative elevation in metres. During ensemble training and production inference, we scale each fold prediction using the same fixed bounds of 0 and 75 m. A prediction of 15 m therefore enters the ensemble as 0.20. Predictions above 75 m retain scaled values greater than 1.
+For model training, we calculated relative water surface elevation at each station by subtracting the station-specific minimum elevation from each observed water surface elevation. Each of the ten fold models predicts this relative elevation in metres. During ensemble training and production inference, we scale each fold prediction using the same fixed bounds of 0 and 75 m.
 
 The ensemble predicts relative water surface elevation in metres. To obtain absolute water surface elevation, we add the station-specific minimum saved during model development. For the station in Figure 1, this minimum is **62.91 m**, so a relative estimate of 3 m corresponds to an absolute water surface elevation of **65.91 m**.
 
