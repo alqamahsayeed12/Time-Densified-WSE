@@ -1,0 +1,249 @@
+{
+  "model_version": "original_manuscript",
+  "verified_against_original_inference": true,
+  "predictor_order": [
+    "AvgSurfT_tavg",
+    "Evap_tavg",
+    "TWS_tavg",
+    "GWS_tavg",
+    "SoilMoist_P_tavg",
+    "Qs_tavg",
+    "Qsb_tavg",
+    "SED",
+    "CATCH_SKM",
+    "DIST_DN_KM",
+    "DIST_UP_KM",
+    "ENDORHEIC",
+    "MEAN_ALTITUDE",
+    "ORD_CLAS",
+    "ORD_FLOW",
+    "ORD_STRA",
+    "UPLAND_SKM"
+  ],
+  "stack_feature_order": [
+    "AvgSurfT_tavg",
+    "Evap_tavg",
+    "TWS_tavg",
+    "GWS_tavg",
+    "SoilMoist_P_tavg",
+    "Qs_tavg",
+    "Qsb_tavg",
+    "SED",
+    "CATCH_SKM",
+    "DIST_DN_KM",
+    "DIST_UP_KM",
+    "ENDORHEIC",
+    "MEAN_ALTITUDE",
+    "ORD_CLAS",
+    "ORD_FLOW",
+    "ORD_STRA",
+    "UPLAND_SKM",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D5",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "D0"
+  ],
+  "base_models": [
+    {
+      "label": "D0",
+      "fold": 0,
+      "path": "models/4_0__SWOT_fold00_step2_50_CNN.keras",
+      "sha256": "e68b563ed183f43adec8052d0f4e4cdeb306cf70c41fbabee70950ca8a17deb7"
+    },
+    {
+      "label": "D1",
+      "fold": 1,
+      "path": "models/4_0__SWOT_fold01_step2_50_CNN.keras",
+      "sha256": "26950488334eccfda95c51b1e4e1d7581a2d86f15b727ddbc58201d6e1ba9289"
+    },
+    {
+      "label": "D2",
+      "fold": 2,
+      "path": "models/4_0__SWOT_fold02_step2_50_CNN.keras",
+      "sha256": "e1f2f6fe90c7195f0f61cefb3b73e0698a71bbaedd80c7800e32e7bde91d6b08"
+    },
+    {
+      "label": "D3",
+      "fold": 3,
+      "path": "models/4_0__SWOT_fold03_step2_50_CNN.keras",
+      "sha256": "2be475bda9fdf21d55aa0bc6492f55f73e1f3ea404982bcfd99e7e4b90350232"
+    },
+    {
+      "label": "D4",
+      "fold": 4,
+      "path": "models/4_0__SWOT_fold04_step2_50_CNN.keras",
+      "sha256": "79a2a3118a94296baaf27b6746687f9451c570b9728992aab867dd1157c89cdf"
+    },
+    {
+      "label": "D5",
+      "fold": 5,
+      "path": "models/4_0__SWOT_fold05_step2_50_CNN.keras",
+      "sha256": "c537d887005499156575fbb7b45b55c720f8ae861b2600c8d1deae454b55c235"
+    },
+    {
+      "label": "D6",
+      "fold": 6,
+      "path": "models/4_0__SWOT_fold06_step2_50_CNN.keras",
+      "sha256": "dccd887789734affa776344918f4ff1f7e17d0277e856fbf3f94b356511d40ff"
+    },
+    {
+      "label": "D7",
+      "fold": 7,
+      "path": "models/4_0__SWOT_fold07_step2_50_CNN.keras",
+      "sha256": "cfa3d818a89cfa75805f2a3b5461cdcdc709d728ee5ab8dad29561c92266e5c5"
+    },
+    {
+      "label": "D8",
+      "fold": 8,
+      "path": "models/4_0__SWOT_fold08_step2_50_CNN.keras",
+      "sha256": "adeb72d8737ce030b853653fa42f78b69a21466726487af3b4218a9c5946c6c3"
+    },
+    {
+      "label": "D9",
+      "fold": 9,
+      "path": "models/4_0__SWOT_fold09_step2_50_CNN.keras",
+      "sha256": "05f85c216969a411c1645b715e60e250e2cb3e2e9c66087c100175947f0b982c"
+    }
+  ],
+  "ensemble": {
+    "path": "models/4_0__SWOT_ensemble_step2_CNN.keras",
+    "sha256": "277ba92d788cecbea58f736e56f0c96a4c0bcf6ca602b06621809e26c45bd154"
+  },
+  "base_scaler": {
+    "kind": "column_minmax",
+    "minimum": [
+      200.0,
+      -0.005,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maximum": [
+      350.0,
+      0.0008,
+      4500.0,
+      4500.0,
+      4500.0,
+      0.004,
+      0.00025,
+      1.02,
+      300.0,
+      7000.0,
+      7000.0,
+      1.0,
+      6000.0,
+      10.0,
+      10.0,
+      10.0,
+      6000000.0
+    ],
+    "arithmetic": "float64 normalization followed by float32 model input",
+    "clip": false
+  },
+  "stack_scaler": {
+    "kind": "column_minmax",
+    "minimum": [
+      200.0,
+      -0.005,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "maximum": [
+      350.0,
+      0.0008,
+      4500.0,
+      4500.0,
+      4500.0,
+      0.004,
+      0.00025,
+      1.02,
+      300.0,
+      7000.0,
+      7000.0,
+      1.0,
+      6000.0,
+      10.0,
+      10.0,
+      10.0,
+      6000000.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0,
+      75.0
+    ],
+    "arithmetic": "float64 normalization followed by float32 model input",
+    "clip": false
+  },
+  "station_column": "ID_hydroweb",
+  "date_column": "date",
+  "baseline_column": "min_ortho_height",
+  "hydroweb_observation_column": "ORTHOMETRIC_HEIGHT_M_OF_WATER_SURFACE_AT_REFERENCE_POSITION",
+  "swot_observation_column": "wse_swot",
+  "parity_tolerance": {
+    "rtol": 1e-05,
+    "atol_m": 0.0001
+  },
+  "daily_baseline_source": "Scalars/ID_specific_max_min.csv, as loaded by the original daily inference script",
+  "development_baseline_source": "Scalars/ID_specific_max_min_4_0_.csv, as recorded in the saved development predictions",
+  "input_units": "Original source units, without conversion. WSE outputs and station baseline in metres.",
+  "original_checkpoint_keras_version": "3.10.0",
+  "source_scripts": {
+    "Estimation_Otho_height.py": "7a24e1e27c23b75245bf7fe4aaf4d8b948d3ebe8e705b41e26a1e2f2a1efa111",
+    "Step2_CNN_v4.py": "ddf1b76ddb53d62ad188d0fb6f30846733e614331768e6a1b51809a21730526c"
+  },
+  "verification_report": "provenance/original_inference_parity.json",
+  "runtime_verified": {
+    "tensorflow": "2.19.0",
+    "keras": "3.10.0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3"
+  },
+  "sample_input_sha256": "a9eb3fc7b9d2855ffc08ad187d896c389af5c51d76a92dd625c584b2ef7667d7"
+}
