@@ -41,8 +41,27 @@ The networks use a custom loss function based on the Index of Agreement (IOA).
 Time-Densified-WSE/
 ├── README.md
 ├── LICENSE
-└── src/
+├── src/
+└── examples/
+    └── original_model/       # Runnable notebook, real sample inputs, 11 checkpoints
 ```
+
+## Run the original model
+
+The [original model example](examples/original_model/README.md) bundles a Jupyter
+notebook, a 731-day input sample, all ten original dense networks, and the original
+convolutional ensemble. It generates daily WSE predictions and a line plot
+without retraining.
+
+```bash
+cd examples/original_model
+python -m pip install -r requirements.txt
+python -m notebook original_manuscript_inference.ipynb
+```
+
+Open the notebook and select **Run All**. The example documentation describes
+input preparation, saved scaling, the station-baseline distinction, and numerical
+checks against the original calculations and saved development predictions.
 
 ## Dataset Availability
 
